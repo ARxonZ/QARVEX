@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QARVEX | Next-Gen Automotive Service & Workshop OS</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome & Lucide Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            black: '#04070d',
+                            dark: '#080c14',
+                            navy: '#0f172a',
+                            panel: 'rgba(15, 23, 42, 0.75)',
+                            cyan: '#00f0ff',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            emerald: '#10b981',
+                            amber: '#f59e0b',
+                            rose: '#f43f5e'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Rajdhani', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Futuristic Styling & Glassmorphic Utilities */
+        body {
+            background-color: #04070d;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(0, 240, 255, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.06) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.03) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080c14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 240, 255, 0.25);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 240, 255, 0.5);
+        }
+
+        /* Glassmorphism Panel */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Glowing Accents */
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+        .glow-blue {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+        }
+        .glow-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+        }
+
+        /* Pulse animations for mic visualizer */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.7); }
+            70% { transform: scale(1.15); opacity: 0.3; box-shadow: 0 0 0 25px rgba(0, 240, 255, 0); }
+            100% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
+        }
+        .mic-active-pulse {
+            animation: pulse-ring 2s infinite cubic-bezier(0.45, 0, 0.55, 1);
+        }
+
+        /* Audio Wave Equalizer Animation */
+        .audio-wave-bar {
+            animation: wave 1.2s ease-in-out infinite alternate;
+        }
+        .audio-wave-bar:nth-child(2) { animation-delay: 0.2s; }
+        .audio-wave-bar:nth-child(3) { animation-delay: 0.4s; }
+        .audio-wave-bar:nth-child(4) { animation-delay: 0.1s; }
+        .audio-wave-bar:nth-child(5) { animation-delay: 0.3s; }
+
+        @keyframes wave {
+            0% { height: 6px; }
+            100% { height: 28px; }
+        }
+
+        /* License Plate Styling */
+        .license-plate {
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+            color: #0f172a;
+            border: 2px solid #0f172a;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .license-plate::before {
+            content: "IND";
+            font-size: 7px;
+            color: #1e3a8a;
+            margin-right: 5px;
+            border-right: 1px solid #94a3b8;
+            padding-right: 3px;
+            font-weight: 900;
+        }
+
+        /* Grid Background pattern */
+        .bg-grid-pattern {
+            background-size: 30px 30px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-slate-200 min-h-screen flex flex-col bg-grid-pattern overflow-x-hidden">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-cyan-500/20 px-4 lg:px-8 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-cyan to-cyber-blue p-[1px]">
+                    <div class="w-full h-full bg-cyber-dark rounded-[11px] flex items-center justify-center">
+                        <i class="fa-solid fa-microchip text-cyber-cyan text-xl glow-text-cyan"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-tech text-2xl font-bold tracking-wider text-white">QARVEX</span>
+                        <span class="px-2 py-0.5 text-[10px] font-mono font-bold tracking-widest bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30 rounded-full">v2.4 PRO</span>
+                    </div>
+                    <p class="text-[10px] font-medium text-slate-400 tracking-wider">AI AUTOMOTIVE WORKSHOP OS • INDIA</p>
+                </div>
+            </div>
+
+            <!-- Global Voice Assistant Quick Status Trigger -->
+            <div class="hidden md:flex items-center gap-4 bg-cyber-dark/80 border border-slate-800 rounded-full px-4 py-1.5">
+                <div class="flex items-center gap-2">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span id="headerMicPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-cyan opacity-75"></span>
+                        <span id="headerMicDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyber-cyan"></span>
+                    </span>
+                    <span id="headerVoiceStateText" class="text-xs font-mono text-slate-300">VOICE ENGINE: READY</span>
+                </div>
+                <div class="h-4 w-[1px] bg-slate-800"></div>
+                <button onclick="QARVEXVoice.toggleListen()" class="flex items-center gap-2 text-xs text-cyber-cyan hover:text-white transition-colors font-medium">
+                    <i class="fa-solid fa-microphone"></i>
+                    <span>Speak Command</span>
+                </button>
+            </div>
+
+            <!-- Right Controls: Workshop Location & Time -->
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex flex-col text-right">
+                    <span class="text-xs font-semibold text-slate-200">Apex Cyber Garage</span>
+                    <span class="text-[10px] font-mono text-cyan-400">Bengaluru Hub #402</span>
+                </div>
+                <button onclick="QARVEXApp.resetDemoData()" title="Reset to Sample Data" class="p-2.5 text-slate-400 hover:text-cyber-cyan bg-slate-800/60 hover:bg-slate-800 rounded-xl border border-slate-700/50 transition-all">
+                    <i class="fa-solid fa-rotate"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App Body (Sidebar + Dynamic View Container) -->
+    <div class="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row gap-6 p-4 md:p-6 lg:p-8">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-64 flex-shrink-0">
+            <nav class="glass-panel rounded-2xl p-3 flex md:flex-col gap-1.5 overflow-x-auto md:overflow-visible">
+                <button onclick="QARVEXApp.switchTab('dashboard')" id="nav-dashboard" class="nav-btn active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left whitespace-nowrap bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30">
+                    <i class="fa-solid fa-chart-pie w-5 text-center text-base"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button onclick="QARVEXApp.switchTab('voice')" id="nav-voice" class="nav-btn flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left whitespace-nowrap text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 border border-transparent">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-microphone-lines w-5 text-center text-base text-cyber-cyan"></i>
+                        <span>Voice Assistant</span>
+                    </div>
+                    <span class="text-[10px] bg-cyber-cyan/20 text-cyber-cyan font-mono px-1.5 py-0.5 rounded">HUD</span>
+                </button>
+                <button onclick="QARVEXApp.switchTab('services')" id="nav-services" class="nav-btn flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left whitespace-nowrap text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 border border-transparent">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-screws-tilting w-5 text-center text-base"></i>
+                        <span>Workshop Services</span>
+                    </div>
+                    <span id="badgeActiveServices" class="text-xs bg-blue-500/20 text-blue-400 font-mono px-2 py-0.5 rounded-full">0</span>
+                </button>
+                <button onclick="QARVEXApp.switchTab('customers')" id="nav-customers" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left whitespace-nowrap text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 border border-transparent">
+                    <i class="fa-solid fa-users w-5 text-center text-base"></i>
+                    <span>Customers</span>
+                </button>
+                <button onclick="QARVEXApp.switchTab('vehicles')" id="nav-vehicles" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left whitespace-nowrap text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 border border-transparent">
+                    <i class="fa-solid fa-car-side w-5 text-center text-base"></i>
+                    <span>Vehicles</span>
+                </button>
+                <button onclick="QARVEXApp.switchTab('payments')" id="nav-payments" class="nav-btn flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left whitespace-nowrap text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 border border-transparent">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-indian-rupee-sign w-5 text-center text-base"></i>
+                        <span>Payments</span>
+                    </div>
+                    <span id="badgePendingPayments" class="text-xs bg-amber-500/20 text-amber-400 font-mono px-2 py-0.5 rounded-full">0</span>
+                </button>
+                <button onclick="QARVEXApp.switchTab('analytics')" id="nav-analytics" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left whitespace-nowrap text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 border border-transparent">
+                    <i class="fa-solid fa-chart-line w-5 text-center text-base"></i>
+                    <span>Smart Insights</span>
+                </button>
+            </nav>
+
+            <!-- Quick Voice Helper Card -->
+            <div class="glass-panel rounded-2xl p-4 mt-4 hidden md:block">
+                <div class="flex items-center gap-2 text-xs font-semibold text-cyber-cyan mb-2">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Voice Commands Guide</span>
+                </div>
+                <ul class="text-xs text-slate-400 space-y-2 font-mono">
+                    <li class="p-1.5 rounded bg-slate-900/60 border border-slate-800 hover:border-cyber-cyan/30 cursor-pointer" onclick="QARVEXVoice.processCommand('Register customer Vikram Sharma 9820011223')">
+                        "Register customer [Name] [Phone]"
+                    </li>
+                    <li class="p-1.5 rounded bg-slate-900/60 border border-slate-800 hover:border-cyber-cyan/30 cursor-pointer" onclick="QARVEXVoice.processCommand('Show service requests')">
+                        "Show service requests"
+                    </li>
+                    <li class="p-1.5 rounded bg-slate-900/60 border border-slate-800 hover:border-cyber-cyan/30 cursor-pointer" onclick="QARVEXVoice.processCommand('Show pending payments')">
+                        "Show pending payments"
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Dynamic Main Content Views Container -->
+        <main class="flex-1 min-w-0">
+            
+            <!-- 1. DASHBOARD VIEW -->
+            <section id="view-dashboard" class="tab-view space-y-6">
+                <!-- Top Quick Action Prompt Ribbon -->
+                <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-cyber-cyan">
+                    <div>
+                        <h1 class="text-xl font-tech font-bold text-white tracking-wide">WORKSHOP OVERVIEW</h1>
+                        <p class="text-xs text-slate-400">Real-time status of repairs, invoices, and intelligent recommendations.</p>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button onclick="QARVEXApp.openModal('modalCustomer')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-user-plus text-cyber-cyan"></i>
+                            <span>New Customer</span>
+                        </button>
+                        <button onclick="QARVEXApp.openModal('modalVehicle')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-car text-blue-400"></i>
+                            <span>Register Vehicle</span>
+                        </button>
+                        <button onclick="QARVEXApp.openModal('modalService')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyber-cyan to-cyber-blue text-cyber-dark font-bold hover:brightness-110 flex items-center gap-2 transition-all shadow-lg glow-cyan">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>Create Service Request</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary KPI Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+                    <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-slate-400">
+                            <span class="text-xs font-medium">Total Customers</span>
+                            <i class="fa-solid fa-users text-cyber-cyan text-sm"></i>
+                        </div>
+                        <div class="mt-3">
+                            <span id="kpiTotalCustomers" class="text-2xl font-tech font-bold text-white">0</span>
+                            <span class="text-[10px] text-emerald-400 font-mono ml-1"><i class="fa-solid fa-arrow-up"></i> +12%</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-slate-400">
+                            <span class="text-xs font-medium">Total Vehicles</span>
+                            <i class="fa-solid fa-car text-blue-400 text-sm"></i>
+                        </div>
+                        <div class="mt-3">
+                            <span id="kpiTotalVehicles" class="text-2xl font-tech font-bold text-white">0</span>
+                            <span class="text-[10px] text-slate-400 font-mono ml-1">Registered</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-slate-400">
+                            <span class="text-xs font-medium">Active Services</span>
+                            <i class="fa-solid fa-gears text-amber-400 text-sm"></i>
+                        </div>
+                        <div class="mt-3">
+                            <span id="kpiActiveServices" class="text-2xl font-tech font-bold text-amber-400">0</span>
+                            <span class="text-[10px] text-slate-400 font-mono ml-1">In bays</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-slate-400">
+                            <span class="text-xs font-medium">Completed</span>
+                            <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+                        </div>
+                        <div class="mt-3">
+                            <span id="kpiCompletedServices" class="text-2xl font-tech font-bold text-emerald-400">0</span>
+                            <span class="text-[10px] text-emerald-400 font-mono ml-1">Ready</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-slate-400">
+                            <span class="text-xs font-medium">Pending Payments</span>
+                            <i class="fa-solid fa-clock font-normal text-rose-400 text-sm"></i>
+                        </div>
+                        <div class="mt-3">
+                            <span id="kpiPendingAmount" class="text-2xl font-tech font-bold text-rose-400">₹0</span>
+                            <span class="text-[10px] text-slate-400 font-mono ml-1">Unbilled</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-slate-400">
+                            <span class="text-xs font-medium">Total Revenue</span>
+                            <i class="fa-solid fa-wallet text-cyber-cyan text-sm"></i>
+                        </div>
+                        <div class="mt-3">
+                            <span id="kpiTotalRevenue" class="text-2xl font-tech font-bold text-cyber-cyan">₹0</span>
+                            <span class="text-[10px] text-emerald-400 font-mono ml-1">Collected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Content Split: Active Pipeline & Live Feed -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Active Repairs Pipeline Summary -->
+                    <div class="lg:col-span-2 glass-panel rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-sliders text-cyber-cyan"></i>
+                                <h2 class="font-tech text-lg font-bold text-white tracking-wider">ACTIVE REPAIR PIPELINE</h2>
+                            </div>
+                            <button onclick="QARVEXApp.switchTab('services')" class="text-xs text-cyber-cyan hover:underline">View All Requests &rarr;</button>
+                        </div>
+                        <div id="dashActiveServicesList" class="space-y-3">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Live Workshop Activity Log -->
+                    <div class="glass-panel rounded-2xl p-5 flex flex-col">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-wave-square text-cyber-blue"></i>
+                                <h2 class="font-tech text-lg font-bold text-white tracking-wider">LIVE WORKSHOP LOG</h2>
+                            </div>
+                            <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">ONLINE</span>
+                        </div>
+                        <div id="dashActivityLog" class="flex-1 space-y-3 max-h-[380px] overflow-y-auto pr-1">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. VOICE ASSISTANT HUD VIEW -->
+            <section id="view-voice" class="tab-view hidden space-y-6">
+                <div class="glass-panel rounded-2xl p-6 relative overflow-hidden text-center">
+                    <!-- Background HUD Grid Effect -->
+                    <div class="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none"></div>
+
+                    <div class="relative z-10 max-w-xl mx-auto space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan text-xs font-mono">
+                            <i class="fa-solid fa-microchip"></i>
+                            <span>INDIAN ENGLISH ACCENT-AWARE ENGINE</span>
+                        </div>
+
+                        <h2 class="text-2xl font-tech font-bold text-white tracking-wide">QARVEX VOICE COMMAND HUD</h2>
+                        <p class="text-xs text-slate-400">Speak naturally in Indian English or type commands to execute workshop operations instantly.</p>
+
+                        <!-- Futuristic Animated Mic Visualizer -->
+                        <div class="py-6 flex flex-col items-center justify-center">
+                            <div id="micRingVisualizer" class="relative flex items-center justify-center w-28 h-28 rounded-full bg-slate-900 border-2 border-slate-700 transition-all cursor-pointer hover:scale-105" onclick="QARVEXVoice.toggleListen()">
+                                <div id="micRingEffect" class="absolute inset-0 rounded-full border border-cyber-cyan opacity-0"></div>
+                                <i id="micIcon" class="fa-solid fa-microphone text-4xl text-slate-500 transition-colors"></i>
+                            </div>
+
+                            <!-- Audio Wave Visualizer Bars -->
+                            <div id="audioWaveVisualizer" class="flex items-center gap-1.5 h-8 mt-4 opacity-0 transition-opacity">
+                                <div class="w-1.5 bg-cyber-cyan rounded-full audio-wave-bar"></div>
+                                <div class="w-1.5 bg-cyber-blue rounded-full audio-wave-bar"></div>
+                                <div class="w-1.5 bg-cyber-cyan rounded-full audio-wave-bar"></div>
+                                <div class="w-1.5 bg-cyber-purple rounded-full audio-wave-bar"></div>
+                                <div class="w-1.5 bg-cyber-cyan rounded-full audio-wave-bar"></div>
+                            </div>
+
+                            <p id="micStatusLabel" class="text-xs font-mono font-bold text-slate-400 mt-2">CLICK MIC TO START LISTENING</p>
+                        </div>
+
+                        <!-- Fallback Text Command Input -->
+                        <div class="relative flex items-center">
+                            <input type="text" id="voiceTextInput" placeholder="Or type a command (e.g. 'Register customer Rahul Singh 9876543210')..." class="w-full bg-slate-900/90 border border-slate-700 focus:border-cyber-cyan rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none transition-all pr-24">
+                            <button onclick="QARVEXVoice.handleTextSubmit()" class="absolute right-1.5 top-1.5 bottom-1.5 px-4 bg-cyber-cyan/20 hover:bg-cyber-cyan/30 text-cyber-cyan text-xs font-bold rounded-lg border border-cyber-cyan/40 transition-all flex items-center gap-1.5">
+                                <span>EXECUTE</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- TTS Voice Output Speaker Toggle -->
+                        <div class="flex items-center justify-between bg-slate-900/60 p-3 rounded-xl border border-slate-800 text-xs">
+                            <div class="flex items-center gap-2 text-slate-300">
+                                <i class="fa-solid fa-volume-high text-cyber-cyan"></i>
+                                <span>Voice Speech Synthesis (TTS Feedback)</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="ttsToggle" class="sr-only peer" checked>
+                                <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-cyber-cyan"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice Transcript & Activity Stream Log -->
+                <div class="glass-panel rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-terminal text-cyber-cyan"></i>
+                            <h3 class="font-tech text-base font-bold text-white tracking-wider">SPEECH & PARSER TRANSCRIPT</h3>
+                        </div>
+                        <button onclick="QARVEXVoice.clearLogs()" class="text-xs text-slate-400 hover:text-white">Clear Log</button>
+                    </div>
+                    <div id="voiceTranscriptLog" class="space-y-3 font-mono text-xs max-h-[300px] overflow-y-auto">
+                        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400">
+                            <span class="text-cyber-cyan font-bold">[SYSTEM]:</span> QARVEX Voice Engine Initialized. Ready for voice inputs in English / Indian English accents.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. WORKSHOP SERVICES VIEW -->
+            <section id="view-services" class="tab-view hidden space-y-6">
+                <!-- Header Controls -->
+                <div class="glass-panel rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-tech font-bold text-white tracking-wide">WORKSHOP SERVICE REQUESTS</h2>
+                        <p class="text-xs text-slate-400">Track jobs from request creation to repair completion & billing.</p>
+                    </div>
+                    <button onclick="QARVEXApp.openModal('modalService')" class="w-full sm:w-auto px-4 py-2.5 bg-gradient-to-r from-cyber-cyan to-cyber-blue text-cyber-dark font-bold text-xs rounded-xl hover:brightness-110 transition-all flex items-center justify-center gap-2 glow-cyan">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>New Service Request</span>
+                    </button>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                    <button onclick="QARVEXApp.filterServices('ALL')" class="svc-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyber-cyan/20 text-cyber-cyan border border-cyber-cyan/40 whitespace-nowrap">All Services</button>
+                    <button onclick="QARVEXApp.filterServices('Requested')" class="svc-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700 hover:text-white whitespace-nowrap">Requested</button>
+                    <button onclick="QARVEXApp.filterServices('Accepted')" class="svc-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700 hover:text-white whitespace-nowrap">Accepted</button>
+                    <button onclick="QARVEXApp.filterServices('In Progress')" class="svc-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700 hover:text-white whitespace-nowrap">In Progress</button>
+                    <button onclick="QARVEXApp.filterServices('Completed')" class="svc-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700 hover:text-white whitespace-nowrap">Completed</button>
+                </div>
+
+                <!-- Service Grid -->
+                <div id="serviceCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- 4. CUSTOMER MANAGEMENT VIEW -->
+            <section id="view-customers" class="tab-view hidden space-y-6">
+                <div class="glass-panel rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-tech font-bold text-white tracking-wide">CUSTOMER DIRECTORY</h2>
+                        <p class="text-xs text-slate-400">Manage owner contact records, address details, and linked vehicles.</p>
+                    </div>
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <div class="relative flex-1 sm:w-64">
+                            <input type="text" id="customerSearchInput" onkeyup="QARVEXApp.renderCustomers()" placeholder="Search customer name or phone..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 pl-9 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyber-cyan">
+                            <i class="fa-solid fa-search absolute left-3 top-2.5 text-xs text-slate-500"></i>
+                        </div>
+                        <button onclick="QARVEXApp.openModal('modalCustomer')" class="px-4 py-2 bg-cyber-cyan text-cyber-dark font-bold text-xs rounded-xl hover:bg-cyan-400 transition-all flex items-center gap-2 whitespace-nowrap">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>Add Customer</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Customers Grid -->
+                <div id="customersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- 5. VEHICLE MANAGEMENT VIEW -->
+            <section id="view-vehicles" class="tab-view hidden space-y-6">
+                <div class="glass-panel rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-tech font-bold text-white tracking-wide">REGISTERED VEHICLES FLEET</h2>
+                        <p class="text-xs text-slate-400">Track ICE, EV, two-wheeler, and commercial vehicles with full service history.</p>
+                    </div>
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <div class="relative flex-1 sm:w-64">
+                            <input type="text" id="vehicleSearchInput" onkeyup="QARVEXApp.renderVehicles()" placeholder="Search Reg No, Make, Model..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 pl-9 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyber-cyan">
+                            <i class="fa-solid fa-search absolute left-3 top-2.5 text-xs text-slate-500"></i>
+                        </div>
+                        <button onclick="QARVEXApp.openModal('modalVehicle')" class="px-4 py-2 bg-cyber-blue text-white font-bold text-xs rounded-xl hover:bg-blue-600 transition-all flex items-center gap-2 whitespace-nowrap">
+                            <i class="fa-solid fa-car-side"></i>
+                            <span>Register Vehicle</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vehicles Grid -->
+                <div id="vehiclesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- 6. PAYMENT MANAGEMENT VIEW -->
+            <section id="view-payments" class="tab-view hidden space-y-6">
+                <div class="glass-panel rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-tech font-bold text-white tracking-wide">PAYMENTS & BILLING</h2>
+                        <p class="text-xs text-slate-400">Monitor paid transactions, pending invoices, and collect quick payments.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="QARVEXApp.filterPayments('ALL')" class="pmt-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyber-cyan/20 text-cyber-cyan border border-cyber-cyan/30">All</button>
+                        <button onclick="QARVEXApp.filterPayments('Pending')" class="pmt-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">Pending</button>
+                        <button onclick="QARVEXApp.filterPayments('Paid')" class="pmt-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">Paid</button>
+                    </div>
+                </div>
+
+                <!-- Payments Table Card -->
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300">
+                            <thead class="bg-slate-900/90 text-slate-400 uppercase font-mono border-b border-slate-800">
+                                <tr>
+                                    <th class="p-4">Txn Ref / Service ID</th>
+                                    <th class="p-4">Customer & Vehicle</th>
+                                    <th class="p-4">Service Category</th>
+                                    <th class="p-4">Amount (₹)</th>
+                                    <th class="p-4">Payment Status</th>
+                                    <th class="p-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody" class="divide-y divide-slate-800/60">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. SMART INSIGHTS VIEW -->
+            <section id="view-analytics" class="tab-view hidden space-y-6">
+                <div class="glass-panel rounded-2xl p-5 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-tech font-bold text-white tracking-wide">SMART WORKSHOP ANALYTICS</h2>
+                        <p class="text-xs text-slate-400">AI-driven trends, vehicle make metrics, and workshop revenue performance.</p>
+                    </div>
+                    <span class="text-xs font-mono text-cyber-cyan bg-cyber-cyan/10 border border-cyber-cyan/30 px-3 py-1 rounded-full">LIVE DATA SYNC</span>
+                </div>
+
+                <!-- Charts Layout Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Chart 1: Vehicle Make Breakdown -->
+                    <div class="glass-panel rounded-2xl p-5 space-y-4">
+                        <h3 class="font-tech text-base font-bold text-white">VEHICLE MANUFACTURER DISTRIBUTION</h3>
+                        <div id="chartMakeDistribution" class="space-y-3 pt-2">
+                            <!-- SVG Dynamic bar visualization inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Service Category Breakdown -->
+                    <div class="glass-panel rounded-2xl p-5 space-y-4">
+                        <h3 class="font-tech text-base font-bold text-white">TOP SERVICED CATEGORIES</h3>
+                        <div id="chartCategoryDistribution" class="space-y-3 pt-2">
+                            <!-- SVG Dynamic bar visualization inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Chart 3: Monthly Revenue Trend (SVG Line) -->
+                    <div class="glass-panel rounded-2xl p-5 space-y-4 md:col-span-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-tech text-base font-bold text-white">MONTHLY REVENUE TREND (EST. ₹)</h3>
+                            <span class="text-xs font-mono text-emerald-400">CY 2026</span>
+                        </div>
+                        <div class="w-full h-48 pt-4">
+                            <svg class="w-full h-full" viewBox="0 0 500 150" preserveAspectRatio="none">
+                                <defs>
+                                    <linearGradient id="gradRevenue" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.4"/>
+                                        <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.0"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M 0,120 Q 80,40 160,80 T 320,30 T 500,10 L 500,150 L 0,150 Z" fill="url(#gradRevenue)" />
+                                <path d="M 0,120 Q 80,40 160,80 T 320,30 T 500,10" fill="none" stroke="#00f0ff" stroke-width="3" />
+                                <circle cx="160" cy="80" r="4" fill="#00f0ff" />
+                                <circle cx="320" cy="30" r="4" fill="#00f0ff" />
+                                <circle cx="500" cy="10" r="4" fill="#00f0ff" />
+                            </svg>
+                        </div>
+                        <div class="flex justify-between text-[11px] font-mono text-slate-400 pt-2 border-t border-slate-800">
+                            <span>AUG</span>
+                            <span>SEP</span>
+                            <span>OCT</span>
+                            <span>NOV</span>
+                            <span>DEC</span>
+                            <span>JAN (NOW)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODALS SECTION -->
+    
+    <!-- Modal: Customer Form -->
+    <div id="modalCustomer" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
+        <div class="glass-panel w-full max-w-md rounded-2xl p-6 border border-cyber-cyan/30 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-tech text-lg font-bold text-white tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-cyber-cyan"></i>
+                    <span id="modalCustomerTitle">ADD NEW CUSTOMER</span>
+                </h3>
+                <button onclick="QARVEXApp.closeModal('modalCustomer')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="formCustomer" onsubmit="QARVEXApp.saveCustomer(event)" class="space-y-4">
+                <input type="hidden" id="custEditId">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name *</label>
+                    <input type="text" id="custName" required placeholder="e.g. Vikram Sharma" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyber-cyan focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Phone Number (10 digits) *</label>
+                    <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="e.g. 9820011223" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyber-cyan focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Address / Location</label>
+                    <input type="text" id="custAddress" placeholder="e.g. Koramangala 4th Block, Bengaluru" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyber-cyan focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="QARVEXApp.closeModal('modalCustomer')" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl text-xs font-semibold">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-cyber-cyan text-cyber-dark font-bold rounded-xl text-xs hover:bg-cyan-400">Save Customer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Vehicle Registration Form -->
+    <div id="modalVehicle" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
+        <div class="glass-panel w-full max-w-md rounded-2xl p-6 border border-cyber-cyan/30 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-tech text-lg font-bold text-white tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-car text-blue-400"></i>
+                    <span>REGISTER NEW VEHICLE</span>
+                </h3>
+                <button onclick="QARVEXApp.closeModal('modalVehicle')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="formVehicle" onsubmit="QARVEXApp.saveVehicle(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Owner / Customer *</label>
+                    <select id="vehCustomerId" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyber-cyan focus:outline-none">
+                        <!-- Options filled dynamically -->
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Registration Number (Indian Standard) *</label>
+                    <input type="text" id="vehRegNo" required placeholder="e.g. KA 01 MJ 8821" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white focus:border-cyber-cyan focus:outline-none uppercase">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Manufacturer *</label>
+                        <select id="vehMake" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyber-cyan focus:outline-none">
+                            <option value="Tata Motors">Tata Motors</option>
+                            <option value="Mahindra">Mahindra</option>
+                            <option value="Maruti Suzuki">Maruti Suzuki</option>
+                            <option value="Hyundai">Hyundai</option>
+                            <option value="Kia">Kia</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="BMW">BMW</option>
+                            <option value="Ather Energy">Ather Energy (EV)</option>
+                            <option value="Ola Electric">Ola Electric (EV)</option>
+                            <option value="TVS">TVS</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Model Name *</label>
+                        <input type="text" id="vehModel" required placeholder="e.g. Nexon EV / XUV700" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyber-cyan focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Vehicle Category</label>
+                    <select id="vehType" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyber-cyan focus:outline-none">
+                        <option value="SUV">SUV</option>
+                        <option value="Sedan">Sedan</option>
+                        <option value="Hatchback">Hatchback</option>
+                        <option value="EV Four-Wheeler">EV Four-Wheeler</option>
+                        <option value="EV Two-Wheeler">EV Two-Wheeler</option>
+                        <option value="Two-Wheeler ICE">Two-Wheeler (ICE)</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="QARVEXApp.closeModal('modalVehicle')" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl text-xs font-semibold">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-cyber-blue text-white font-bold rounded-xl text-xs hover:bg-blue-600">Register Vehicle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Service Request Form -->
+    <div id="modalService" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
+        <div class="glass-panel w-full max-w-lg rounded-2xl p-6 border border-cyber-cyan/30 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-tech text-lg font-bold text-white tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-wrench text-amber-400"></i>
+                    <span>CREATE WORKSHOP SERVICE REQUEST</span>
+                </h3>
+                <button onclick="QARVEXApp.closeModal('modalService')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="formService" onsubmit="QARVEXApp.saveService(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Select Vehicle *</label>
+                    <select id="svcVehicleId" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyber-cyan focus:outline-none">
+                        <!-- Options filled dynamically -->
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Service Category *</label>
+                        <select id="svcCategory" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyber-cyan focus:outline-none">
+                            <option value="Periodic Maintenance">Periodic Maintenance</option>
+                            <option value="Engine & Mechanical">Engine & Mechanical</option>
+                            <option value="Brake & Suspension">Brake & Suspension</option>
+                            <option value="Electrical & AC Repair">Electrical & AC Repair</option>
+                            <option value="EV Battery Diagnostics">EV Battery Diagnostics</option>
+                            <option value="Ceramic Detailing">Ceramic Detailing</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Estimated Cost (₹) *</label>
+                        <input type="number" id="svcCost" required placeholder="e.g. 6500" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyber-cyan focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Technician Notes / Complaints</label>
+                    <textarea id="svcNotes" rows="3" placeholder="Describe reported issue or service instructions..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyber-cyan focus:outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="QARVEXApp.closeModal('modalService')" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl text-xs font-semibold">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-gradient-to-r from-cyber-cyan to-cyber-blue text-cyber-dark font-bold rounded-xl text-xs hover:brightness-110">Create Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Vehicle Service History Drawer -->
+    <div id="modalHistory" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
+        <div class="glass-panel w-full max-w-xl rounded-2xl p-6 border border-cyber-cyan/30 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <h3 id="histVehTitle" class="font-tech text-lg font-bold text-white tracking-wider">VEHICLE SERVICE HISTORY</h3>
+                    <p id="histVehOwner" class="text-xs text-slate-400">Loading details...</p>
+                </div>
+                <button onclick="QARVEXApp.closeModal('modalHistory')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="histContentList" class="space-y-3 max-h-[350px] overflow-y-auto pr-1">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="flex justify-end pt-2">
+                <button onclick="QARVEXApp.closeModal('modalHistory')" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl text-xs font-semibold">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Floating Notification UI -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- JAVASCRIPT ENGINE ARCHITECTURE -->
+    <script>
+        /**
+         * QARVEX AUTOMOTIVE WORKSHOP PLATFORM STATE & APP CONTROLLER
+         */
+        const QARVEXApp = (() => {
+            // Seed Data Initialization
+            const SEED_CUSTOMERS = [
+                { id: 'CUST-101', name: 'Vikramaditya Sharma', phone: '9820011223', address: 'Koramangala 4th Block, Bengaluru', totalSpent: 25000 },
+                { id: 'CUST-102', name: 'Ananya Patel', phone: '9711223344', address: 'Bandra West, Mumbai', totalSpent: 12800 },
+                { id: 'CUST-103', name: 'Rajesh Nair', phone: '9447012345', address: 'Indiranagar 100ft Road, Bengaluru', totalSpent: 2200 },
+                { id: 'CUST-104', name: 'Priya Deshmukh', phone: '9890123456', address: 'Shivajinagar, Pune', totalSpent: 0 }
+            ];
+
+            const SEED_VEHICLES = [
+                { id: 'VEH-201', customerId: 'CUST-101', regNo: 'KA 01 MJ 8821', make: 'Tata Motors', model: 'Nexon EV MAX', type: 'EV Four-Wheeler' },
+                { id: 'VEH-202', customerId: 'CUST-102', regNo: 'MH 02 CZ 4921', make: 'Mahindra', model: 'XUV700 AX7', type: 'SUV' },
+                { id: 'VEH-203', customerId: 'CUST-103', regNo: 'KA 05 EV 1008', make: 'Ather Energy', model: '450X Gen 3', type: 'EV Two-Wheeler' },
+                { id: 'VEH-204', customerId: 'CUST-104', regNo: 'MH 12 AB 3301', make: 'Hyundai', model: 'Creta SX(O)', type: 'SUV' }
+            ];
+
+            const SEED_SERVICES = [
+                { id: 'SR-1001', vehicleId: 'VEH-201', category: 'EV Battery Diagnostics', cost: 6500, status: 'In Progress', notes: 'High voltage BMS check & coolant topup', paymentStatus: 'Pending', createdAt: '2026-01-20 10:30' },
+                { id: 'SR-1002', vehicleId: 'VEH-202', category: 'Brake & Suspension', cost: 12800, status: 'Completed', notes: 'Front brake pad replacement & alignment', paymentStatus: 'Paid', createdAt: '2026-01-19 14:15' },
+                { id: 'SR-1003', vehicleId: 'VEH-203', category: 'Periodic Maintenance', cost: 2200, status: 'Accepted', notes: 'Belt tension check & firmware OTA update', paymentStatus: 'Pending', createdAt: '2026-01-21 09:00' },
+                { id: 'SR-1004', vehicleId: 'VEH-204', category: 'Ceramic Detailing', cost: 18500, status: 'Requested', notes: '9H Ceramic coating & interior deep steam', paymentStatus: 'Pending', createdAt: '2026-01-21 11:45' }
+            ];
+
+            const SEED_ACTIVITIES = [
+                { id: 'ACT-1', title: 'Service SR-1001 In Bay 2', detail: 'EV Battery diagnostics initiated for KA 01 MJ 8821', time: '10 mins ago' },
+                { id: 'ACT-2', title: 'Payment Received', detail: '₹12,800 paid by Ananya Patel (Txn #882109)', time: '45 mins ago' },
+                { id: 'ACT-3', title: 'New Registration', detail: 'Vehicle MH 12 AB 3301 assigned to Priya Deshmukh', time: '2 hours ago' }
+            ];
+
+            let state = {
+                customers: [],
+                vehicles: [],
+                services: [],
+                activities: [],
+                activeTab: 'dashboard',
+                serviceFilter: 'ALL',
+                paymentFilter: 'ALL'
+            };
+
+            // Initialize app state from LocalStorage or Seed Data
+            function init() {
+                const storedCustomers = localStorage.getItem('qarvex_customers');
+                const storedVehicles = localStorage.getItem('qarvex_vehicles');
+                const storedServices = localStorage.getItem('qarvex_services');
+                const storedActivities = localStorage.getItem('qarvex_activities');
+
+                if (storedCustomers && storedVehicles && storedServices) {
+                    state.customers = JSON.parse(storedCustomers);
+                    state.vehicles = JSON.parse(storedVehicles);
+                    state.services = JSON.parse(storedServices);
+                    state.activities = storedActivities ? JSON.parse(storedActivities) : SEED_ACTIVITIES;
+                } else {
+                    saveSeedData();
+                }
+
+                renderAllViews();
+            }
+
+            function saveSeedData() {
+                state.customers = [...SEED_CUSTOMERS];
+                state.vehicles = [...SEED_VEHICLES];
+                state.services = [...SEED_SERVICES];
+                state.activities = [...SEED_ACTIVITIES];
+                persistState();
+            }
+
+            function persistState() {
+                localStorage.setItem('qarvex_customers', JSON.stringify(state.customers));
+                localStorage.setItem('qarvex_vehicles', JSON.stringify(state.vehicles));
+                localStorage.setItem('qarvex_services', JSON.stringify(state.services));
+                localStorage.setItem('qarvex_activities', JSON.stringify(state.activities));
+                renderAllViews();
+            }
+
+            function resetDemoData() {
+                saveSeedData();
+                showToast('Database reset to hackathon demo seed state!', 'success');
+                QARVEXVoice.speak("QARVEX database reset to sample workshop data.");
+            }
+
+            function logActivity(title, detail) {
+                const now = new Date();
+                const timeStr = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
+                state.activities.unshift({
+                    id: 'ACT-' + Date.now(),
+                    title: title,
+                    detail: detail,
+                    time: timeStr
+                });
+                if (state.activities.length > 20) state.activities.pop();
+                localStorage.setItem('qarvex_activities', JSON.stringify(state.activities));
+            }
+
+            // View Navigation Handler
+            function switchTab(tabName) {
+                state.activeTab = tabName;
+                document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+                const activeView = document.getElementById(`view-${tabName}`);
+                if (activeView) activeView.classList.remove('hidden');
+
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('active', 'bg-cyber-cyan/10', 'text-cyber-cyan', 'border-cyber-cyan/30');
+                    btn.classList.add('text-slate-400', 'border-transparent');
+                });
+                const activeNav = document.getElementById(`nav-${tabName}`);
+                if (activeNav) {
+                    activeNav.classList.add('active', 'bg-cyber-cyan/10', 'text-cyber-cyan', 'border-cyber-cyan/30');
+                    activeNav.classList.remove('text-slate-400', 'border-transparent');
+                }
+
+                if (tabName === 'analytics') renderAnalytics();
+            }
+
+            // UI Render Logic
+            function renderAllViews() {
+                renderKPIs();
+                renderDashboardLists();
+                renderCustomers();
+                renderVehicles();
+                renderServices();
+                renderPayments();
+                populateDropdowns();
+            }
+
+            function renderKPIs() {
+                document.getElementById('kpiTotalCustomers').innerText = state.customers.length;
+                document.getElementById('kpiTotalVehicles').innerText = state.vehicles.length;
+
+                const activeCount = state.services.filter(s => s.status === 'Requested' || s.status === 'Accepted' || s.status === 'In Progress').length;
+                const completedCount = state.services.filter(s => s.status === 'Completed').length;
+                
+                document.getElementById('kpiActiveServices').innerText = activeCount;
+                document.getElementById('badgeActiveServices').innerText = activeCount;
+                document.getElementById('kpiCompletedServices').innerText = completedCount;
+
+                const pendingServices = state.services.filter(s => s.paymentStatus === 'Pending');
+                const pendingAmt = pendingServices.reduce((sum, s) => sum + Number(s.cost), 0);
+                document.getElementById('kpiPendingAmount').innerText = '₹' + pendingAmt.toLocaleString('en-IN');
+                document.getElementById('badgePendingPayments').innerText = pendingServices.length;
+
+                const paidServices = state.services.filter(s => s.paymentStatus === 'Paid');
+                const totalRev = paidServices.reduce((sum, s) => sum + Number(s.cost), 0);
+                document.getElementById('kpiTotalRevenue').innerText = '₹' + totalRev.toLocaleString('en-IN');
+            }
+
+            function renderDashboardLists() {
+                // Active Services List
+                const activeContainer = document.getElementById('dashActiveServicesList');
+                const activeServices = state.services.filter(s => s.status !== 'Completed' && s.status !== 'Cancelled');
+                
+                if (activeServices.length === 0) {
+                    activeContainer.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">No active repair jobs in bays.</div>`;
+                } else {
+                    activeContainer.innerHTML = activeServices.map(s => {
+                        const veh = state.vehicles.find(v => v.id === s.vehicleId) || {};
+                        const cust = state.customers.find(c => c.id === veh.customerId) || {};
+                        const statusColors = {
+                            'Requested': 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+                            'Accepted': 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+                            'In Progress': 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                        };
+                        return `
+                            <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-cyber-cyan/30 flex items-center justify-between gap-4 transition-all">
+                                <div class="flex items-center gap-3">
+                                    <span class="license-plate">${veh.regNo || 'N/A'}</span>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-white">${s.category}</h4>
+                                        <p class="text-[11px] text-slate-400">${veh.make || ''} ${veh.model || ''} • ${cust.name || 'Unknown'}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-xs font-mono font-bold text-slate-200">₹${Number(s.cost).toLocaleString('en-IN')}</span>
+                                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-full border ${statusColors[s.status] || 'bg-slate-800'}">${s.status}</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                // Activity Feed Log
+                const logContainer = document.getElementById('dashActivityLog');
+                logContainer.innerHTML = state.activities.map(act => `
+                    <div class="p-2.5 rounded-xl bg-slate-900/40 border border-slate-800/80 text-xs space-y-1">
+                        <div class="flex items-center justify-between text-slate-300 font-semibold">
+                            <span>${act.title}</span>
+                            <span class="text-[10px] font-mono text-slate-500">${act.time}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400">${act.detail}</p>
+                    </div>
+                `).join('');
+            }
+
+            function renderCustomers() {
+                const search = (document.getElementById('customerSearchInput')?.value || '').toLowerCase();
+                const filtered = state.customers.filter(c => c.name.toLowerCase().includes(search) || c.phone.includes(search));
+                const grid = document.getElementById('customersGrid');
+                
+                grid.innerHTML = filtered.map(c => {
+                    const custVehicles = state.vehicles.filter(v => v.customerId === c.id);
+                    return `
+                        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3">
+                            <div class="flex items-start justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center font-tech font-bold text-cyber-cyan text-lg">
+                                        ${c.name.charAt(0)}
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white">${c.name}</h3>
+                                        <p class="text-xs font-mono text-slate-400"><i class="fa-solid fa-phone text-[10px] text-cyber-cyan mr-1"></i>${c.phone}</p>
+                                    </div>
+                                </div>
+                                <button onclick="QARVEXApp.deleteCustomer('${c.id}')" class="text-slate-500 hover:text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            <div class="text-xs text-slate-400 font-sans border-t border-b border-slate-800/80 py-2 space-y-1">
+                                <p><i class="fa-solid fa-location-dot text-slate-500 mr-1.5"></i>${c.address || 'Address not listed'}</p>
+                                <p><i class="fa-solid fa-car text-slate-500 mr-1.5"></i>${custVehicles.length} Registered Vehicle(s)</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-1">
+                                <span class="text-xs text-slate-400">Lifetime Spend: <strong class="text-cyber-cyan font-mono">₹${Number(c.totalSpent || 0).toLocaleString('en-IN')}</strong></span>
+                                <button onclick="QARVEXApp.openModal('modalVehicle', '${c.id}')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg border border-slate-700">+ Add Vehicle</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderVehicles() {
+                const search = (document.getElementById('vehicleSearchInput')?.value || '').toLowerCase();
+                const filtered = state.vehicles.filter(v => v.regNo.toLowerCase().includes(search) || v.make.toLowerCase().includes(search) || v.model.toLowerCase().includes(search));
+                const grid = document.getElementById('vehiclesGrid');
+
+                grid.innerHTML = filtered.map(v => {
+                    const owner = state.customers.find(c => c.id === v.customerId) || { name: 'Unknown' };
+                    const vehServices = state.services.filter(s => s.vehicleId === v.id);
+                    return `
+                        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="license-plate">${v.regNo}</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-cyber-cyan border border-slate-700">${v.type}</span>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-white">${v.make} ${v.model}</h3>
+                                <p class="text-xs text-slate-400">Owner: <strong class="text-slate-200">${owner.name}</strong></p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
+                                <span class="text-slate-400 font-mono">${vehServices.length} Service Record(s)</span>
+                                <button onclick="QARVEXApp.viewVehicleHistory('${v.id}')" class="text-cyber-cyan hover:underline text-xs flex items-center gap-1 font-semibold">
+                                    <i class="fa-solid fa-clock-rotate-left text-[10px]"></i> History
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderServices() {
+                const container = document.getElementById('serviceCardsContainer');
+                let filtered = state.services;
+                if (state.serviceFilter !== 'ALL') {
+                    filtered = state.services.filter(s => s.status === state.serviceFilter);
+                }
+
+                if (filtered.length === 0) {
+                    container.innerHTML = `<div class="col-span-2 glass-panel p-8 text-center text-slate-400 text-xs">No service records match the selected filter.</div>`;
+                    return;
+                }
+
+                container.innerHTML = filtered.map(s => {
+                    const veh = state.vehicles.find(v => v.id === s.vehicleId) || {};
+                    const cust = state.customers.find(c => c.id === veh.customerId) || {};
+                    const statusColors = {
+                        'Requested': 'bg-purple-500/10 text-purple-400 border-purple-500/30',
+                        'Accepted': 'bg-blue-500/10 text-blue-400 border-blue-500/30',
+                        'In Progress': 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+                        'Completed': 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+                        'Cancelled': 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+                    };
+
+                    return `
+                        <div class="glass-card rounded-2xl p-5 space-y-4">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="text-xs font-mono text-slate-500 font-bold">${s.id}</span>
+                                        <span class="license-plate">${veh.regNo || 'N/A'}</span>
+                                    </div>
+                                    <h3 class="text-base font-bold text-white">${s.category}</h3>
+                                    <p class="text-xs text-slate-400">${veh.make || ''} ${veh.model || ''} • Customer: ${cust.name || 'N/A'}</p>
+                                </div>
+                                <span class="text-base font-tech font-bold text-cyber-cyan">₹${Number(s.cost).toLocaleString('en-IN')}</span>
+                            </div>
+
+                            <p class="text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">${s.notes || 'No notes provided.'}</p>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs text-slate-400">Status:</span>
+                                    <select onchange="QARVEXApp.updateServiceStatus('${s.id}', this.value)" class="bg-slate-900 border border-slate-700 text-xs rounded-lg px-2.5 py-1 text-slate-200 focus:outline-none focus:border-cyber-cyan">
+                                        <option value="Requested" ${s.status === 'Requested' ? 'selected' : ''}>Requested</option>
+                                        <option value="Accepted" ${s.status === 'Accepted' ? 'selected' : ''}>Accepted</option>
+                                        <option value="In Progress" ${s.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                        <option value="Completed" ${s.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                                        <option value="Cancelled" ${s.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                                    </select>
+                                </div>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full border ${statusColors[s.status]}">${s.status}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function filterServices(status) {
+                state.serviceFilter = status;
+                document.querySelectorAll('.svc-filter-btn').forEach(btn => {
+                    btn.classList.remove('active', 'bg-cyber-cyan/20', 'text-cyber-cyan', 'border-cyber-cyan/40');
+                    btn.classList.add('bg-slate-800', 'text-slate-400', 'border-slate-700');
+                });
+                event.target.classList.add('active', 'bg-cyber-cyan/20', 'text-cyber-cyan', 'border-cyber-cyan/40');
+                event.target.classList.remove('bg-slate-800', 'text-slate-400', 'border-slate-700');
+                renderServices();
+            }
+
+            function renderPayments() {
+                const tbody = document.getElementById('paymentsTableBody');
+                let filtered = state.services;
+                if (state.paymentFilter !== 'ALL') {
+                    filtered = state.services.filter(s => s.paymentStatus === state.paymentFilter);
+                }
+
+                tbody.innerHTML = filtered.map(s => {
+                    const veh = state.vehicles.find(v => v.id === s.vehicleId) || {};
+                    const cust = state.customers.find(c => c.id === veh.customerId) || {};
+                    const isPaid = s.paymentStatus === 'Paid';
+                    return `
+                        <tr class="hover:bg-slate-900/40 transition-colors">
+                            <td class="p-4 font-mono font-bold text-cyber-cyan">${s.id}</td>
+                            <td class="p-4">
+                                <div class="font-bold text-white">${cust.name || 'N/A'}</div>
+                                <div class="text-[11px] text-slate-400 font-mono">${veh.regNo || ''}</div>
+                            </td>
+                            <td class="p-4 text-slate-300">${s.category}</td>
+                            <td class="p-4 font-tech font-bold text-sm text-white">₹${Number(s.cost).toLocaleString('en-IN')}</td>
+                            <td class="p-4">
+                                <span class="text-[10px] font-mono px-2.5 py-1 rounded-full border ${isPaid ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30'}">
+                                    ${s.paymentStatus}
+                                </span>
+                            </td>
+                            <td class="p-4 text-right">
+                                ${!isPaid ? `
+                                    <button onclick="QARVEXApp.markPaymentPaid('${s.id}')" class="px-3 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 border border-emerald-500/40 rounded-lg text-xs font-bold transition-all">
+                                        Mark Paid
+                                    </button>
+                                ` : `
+                                    <span class="text-slate-500 text-xs font-mono"><i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i>Settled</span>
+                                `}
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            function filterPayments(status) {
+                state.paymentFilter = status;
+                document.querySelectorAll('.pmt-filter-btn').forEach(btn => {
+                    btn.classList.remove('active', 'bg-cyber-cyan/20', 'text-cyber-cyan', 'border-cyber-cyan/30');
+                    btn.classList.add('bg-slate-800', 'text-slate-400', 'border-slate-700');
+                });
+                event.target.classList.add('active', 'bg-cyber-cyan/20', 'text-cyber-cyan', 'border-cyber-cyan/30');
+                event.target.classList.remove('bg-slate-800', 'text-slate-400', 'border-slate-700');
+                renderPayments();
+            }
+
+            function populateDropdowns() {
+                // Vehicle Customer Dropdown
+                const vehCustSelect = document.getElementById('vehCustomerId');
+                if (vehCustSelect) {
+                    vehCustSelect.innerHTML = state.customers.map(c => `<option value="${c.id}">${c.name} (${c.phone})</option>`).join('');
+                }
+
+                // Service Vehicle Dropdown
+                const svcVehSelect = document.getElementById('svcVehicleId');
+                if (svcVehSelect) {
+                    svcVehSelect.innerHTML = state.vehicles.map(v => {
+                        const owner = state.customers.find(c => c.id === v.customerId) || {};
+                        return `<option value="${v.id}">${v.regNo} - ${v.make} ${v.model} (${owner.name || 'Owner'})</option>`;
+                    }).join('');
+                }
+            }
+
+            // Customer CRUD Actions
+            function saveCustomer(e) {
+                e.preventDefault();
+                const name = document.getElementById('custName').value.trim();
+                const phone = document.getElementById('custPhone').value.trim();
+                const address = document.getElementById('custAddress').value.trim();
+
+                const newCust = {
+                    id: 'CUST-' + Math.floor(100 + Math.random() * 900),
+                    name: name,
+                    phone: phone,
+                    address: address,
+                    totalSpent: 0
+                };
+
+                state.customers.push(newCust);
+                logActivity('New Customer Added', `Registered customer ${name} (${phone})`);
+                persistState();
+                closeModal('modalCustomer');
+                showToast(`Customer ${name} registered successfully!`, 'success');
+                QARVEXVoice.speak(`Customer ${name} registered successfully.`);
+                document.getElementById('formCustomer').reset();
+            }
+
+            function deleteCustomer(id) {
+                const cust = state.customers.find(c => c.id === id);
+                state.customers = state.customers.filter(c => c.id !== id);
+                logActivity('Customer Removed', `Deleted record for ${cust ? cust.name : id}`);
+                persistState();
+                showToast(`Customer deleted successfully`, 'info');
+            }
+
+            // Vehicle CRUD Actions
+            function saveVehicle(e) {
+                e.preventDefault();
+                const custId = document.getElementById('vehCustomerId').value;
+                const regNo = document.getElementById('vehRegNo').value.trim().toUpperCase();
+                const make = document.getElementById('vehMake').value;
+                const model = document.getElementById('vehModel').value.trim();
+                const type = document.getElementById('vehType').value;
+
+                const newVeh = {
+                    id: 'VEH-' + Math.floor(200 + Math.random() * 900),
+                    customerId: custId,
+                    regNo: regNo,
+                    make: make,
+                    model: model,
+                    type: type
+                };
+
+                state.vehicles.push(newVeh);
+                logActivity('Vehicle Registered', `Added ${make} ${model} (${regNo})`);
+                persistState();
+                closeModal('modalVehicle');
+                showToast(`Vehicle ${regNo} registered!`, 'success');
+                QARVEXVoice.speak(`Vehicle ${regNo} registered successfully.`);
+                document.getElementById('formVehicle').reset();
+            }
+
+            function viewVehicleHistory(vehId) {
+                const veh = state.vehicles.find(v => v.id === vehId);
+                if (!veh) return;
+                const cust = state.customers.find(c => c.id === veh.customerId) || {};
+                const services = state.services.filter(s => s.vehicleId === vehId);
+
+                document.getElementById('histVehTitle').innerText = `${veh.regNo} - ${veh.make} ${veh.model}`;
+                document.getElementById('histVehOwner').innerText = `Owner: ${cust.name || 'Unknown'} (${cust.phone || 'N/A'})`;
+
+                const list = document.getElementById('histContentList');
+                if (services.length === 0) {
+                    list.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No service requests logged for this vehicle.</p>`;
+                } else {
+                    list.innerHTML = services.map(s => `
+                        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1 text-xs">
+                            <div class="flex items-center justify-between font-bold text-white">
+                                <span>${s.category}</span>
+                                <span class="text-cyber-cyan font-mono">₹${Number(s.cost).toLocaleString('en-IN')}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400">${s.notes}</p>
+                            <div class="flex items-center justify-between text-[10px] font-mono text-slate-500 pt-1">
+                                <span>Status: <strong class="text-slate-300">${s.status}</strong></span>
+                                <span>Payment: <strong class="${s.paymentStatus === 'Paid' ? 'text-emerald-400' : 'text-rose-400'}">${s.paymentStatus}</strong></span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                openModal('modalHistory');
+            }
+
+            // Service Request Actions
+            function saveService(e) {
+                e.preventDefault();
+                const vehId = document.getElementById('svcVehicleId').value;
+                const category = document.getElementById('svcCategory').value;
+                const cost = document.getElementById('svcCost').value;
+                const notes = document.getElementById('svcNotes').value.trim();
+
+                const now = new Date();
+                const dateStr = now.toISOString().slice(0, 16).replace('T', ' ');
+
+                const newSvc = {
+                    id: 'SR-' + Math.floor(1000 + Math.random() * 9000),
+                    vehicleId: vehId,
+                    category: category,
+                    cost: Number(cost),
+                    status: 'Requested',
+                    notes: notes,
+                    paymentStatus: 'Pending',
+                    createdAt: dateStr
+                };
+
+                state.services.unshift(newSvc);
+                logActivity('Service Request Created', `Job ${newSvc.id} created for category ${category}`);
+                persistState();
+                closeModal('modalService');
+                showToast(`Service request ${newSvc.id} created!`, 'success');
+                QARVEXVoice.speak(`Service request ${newSvc.id} created for ${category}.`);
+                document.getElementById('formService').reset();
+            }
+
+            function updateServiceStatus(serviceId, newStatus) {
+                const svc = state.services.find(s => s.id === serviceId);
+                if (svc) {
+                    svc.status = newStatus;
+                    logActivity('Status Updated', `Service ${serviceId} changed to ${newStatus}`);
+                    persistState();
+                    showToast(`Status updated to ${newStatus}`, 'info');
+                    QARVEXVoice.speak(`Service status updated to ${newStatus}.`);
+                }
+            }
+
+            function markPaymentPaid(serviceId) {
+                const svc = state.services.find(s => s.id === serviceId);
+                if (svc) {
+                    svc.paymentStatus = 'Paid';
+                    // Update customer spend
+                    const veh = state.vehicles.find(v => v.id === svc.vehicleId);
+                    if (veh) {
+                        const cust = state.customers.find(c => c.id === veh.customerId);
+                        if (cust) {
+                            cust.totalSpent = (cust.totalSpent || 0) + Number(svc.cost);
+                        }
+                    }
+                    logActivity('Payment Collected', `₹${svc.cost} settled for service ${serviceId}`);
+                    persistState();
+                    showToast(`Payment of ₹${svc.cost} marked as PAID`, 'success');
+                    QARVEXVoice.speak(`Payment of ${svc.cost} rupees recorded as paid.`);
+                }
+            }
+
+            // Analytics Render Engine
+            function renderAnalytics() {
+                // Vehicle Make Bar Visualizer
+                const makeCounts = {};
+                state.vehicles.forEach(v => {
+                    makeCounts[v.make] = (makeCounts[v.make] || 0) + 1;
+                });
+                const totalVehs = state.vehicles.length || 1;
+                const makeChart = document.getElementById('chartMakeDistribution');
+                makeChart.innerHTML = Object.entries(makeCounts).map(([make, count]) => {
+                    const pct = Math.round((count / totalVehs) * 100);
+                    return `
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-300 font-semibold">${make}</span>
+                                <span class="font-mono text-cyber-cyan">${count} (${pct}%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-cyber-cyan to-cyber-blue rounded-full" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // Category Distribution Bar Visualizer
+                const catCounts = {};
+                state.services.forEach(s => {
+                    catCounts[s.category] = (catCounts[s.category] || 0) + 1;
+                });
+                const totalSvcs = state.services.length || 1;
+                const catChart = document.getElementById('chartCategoryDistribution');
+                catChart.innerHTML = Object.entries(catCounts).map(([cat, count]) => {
+                    const pct = Math.round((count / totalSvcs) * 100);
+                    return `
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-300 font-semibold">${cat}</span>
+                                <span class="font-mono text-purple-400">${count} (${pct}%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Modal Helper Functions
+            function openModal(modalId, prefillCustId = null) {
+                const modal = document.getElementById(modalId);
+                if (modal) modal.classList.remove('hidden');
+                if (modalId === 'modalVehicle' && prefillCustId) {
+                    const select = document.getElementById('vehCustomerId');
+                    if (select) select.value = prefillCustId;
+                }
+            }
+
+            function closeModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) modal.classList.add('hidden');
+            }
+
+            return {
+                init,
+                getState: () => state,
+                switchTab,
+                resetDemoData,
+                renderCustomers,
+                renderVehicles,
+                renderServices,
+                renderPayments,
+                filterServices,
+                filterPayments,
+                saveCustomer,
+                deleteCustomer,
+                saveVehicle,
+                saveService,
+                updateServiceStatus,
+                markPaymentPaid,
+                viewVehicleHistory,
+                openModal,
+                closeModal
+            };
+        })();
+
+        /**
+         * QARVEX VOICE RECOGNITION & PARSER ENGINE
+         */
+        const QARVEXVoice = (() => {
+            let recognition = null;
+            let isListening = false;
+            let synth = window.speechSynthesis;
+
+            function initVoice() {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (!SpeechRecognition) {
+                    logTranscript('SYSTEM', 'Web Speech API is not supported in this browser. Please use keyboard text fallback.');
+                    return;
+                }
+
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-IN'; // Configured for Indian English dialect
+
+                recognition.onstart = () => {
+                    isListening = true;
+                    updateMicUI(true);
+                    logTranscript('SYSTEM', 'Voice Engine Active. Listening for spoken command...');
+                };
+
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    const confidence = event.results[0][0].confidence;
+                    logTranscript('USER (VOICE)', `"${transcript}" (Confidence: ${Math.round(confidence * 100)}%)`);
+                    processCommand(transcript);
+                };
+
+                recognition.onerror = (event) => {
+                    isListening = false;
+                    updateMicUI(false);
+                    logTranscript('ERROR', `Voice recognition error: ${event.error}`);
+                    speak("Sorry, I could not capture your voice command clearly. Please try again or type below.");
+                };
+
+                recognition.onend = () => {
+                    isListening = false;
+                    updateMicUI(false);
+                };
+            }
+
+            function toggleListen() {
+                if (!recognition) initVoice();
+                if (!recognition) {
+                    showToast('Speech recognition not supported in this browser', 'error');
+                    return;
+                }
+
+                if (isListening) {
+                    recognition.stop();
+                } else {
+                    try {
+                        recognition.start();
+                    } catch (e) {
+                        console.warn('Recognition start error:', e);
+                    }
+                }
+            }
+
+            function updateMicUI(listening) {
+                const micRing = document.getElementById('micRingEffect');
+                const micIcon = document.getElementById('micIcon');
+                const micStatus = document.getElementById('micStatusLabel');
+                const waveVisualizer = document.getElementById('audioWaveVisualizer');
+                const headerMicDot = document.getElementById('headerMicDot');
+                const headerVoiceText = document.getElementById('headerVoiceStateText');
+
+                if (listening) {
+                    if (micRing) micRing.classList.add('mic-active-pulse', 'opacity-100');
+                    if (micIcon) micIcon.className = 'fa-solid fa-microphone text-4xl text-cyber-cyan glow-text-cyan';
+                    if (micStatus) {
+                        micStatus.innerText = 'LISTENING... SPEAK NOW';
+                        micStatus.className = 'text-xs font-mono font-bold text-cyber-cyan animate-pulse mt-2';
+                    }
+                    if (waveVisualizer) waveVisualizer.classList.remove('opacity-0');
+                    if (headerMicDot) headerMicDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400';
+                    if (headerVoiceText) headerVoiceText.innerText = 'VOICE ENGINE: LISTENING';
+                } else {
+                    if (micRing) micRing.classList.remove('mic-active-pulse', 'opacity-0');
+                    if (micIcon) micIcon.className = 'fa-solid fa-microphone text-4xl text-slate-500';
+                    if (micStatus) {
+                        micStatus.innerText = 'CLICK MIC TO START LISTENING';
+                        micStatus.className = 'text-xs font-mono font-bold text-slate-400 mt-2';
+                    }
+                    if (waveVisualizer) waveVisualizer.classList.add('opacity-0');
+                    if (headerMicDot) headerMicDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-cyber-cyan';
+                    if (headerVoiceText) headerVoiceText.innerText = 'VOICE ENGINE: READY';
+                }
+            }
+
+            function handleTextSubmit() {
+                const input = document.getElementById('voiceTextInput');
+                const val = input.value.trim();
+                if (!val) return;
+                logTranscript('USER (TEXT)', `"${val}"`);
+                processCommand(val);
+                input.value = '';
+            }
+
+            /**
+             * NATURAL LANGUAGE INTENT PARSER
+             */
+            function processCommand(rawText) {
+                const cmd = rawText.toLowerCase().trim();
+                let matched = false;
+
+                // 1. Navigation intents
+                if (cmd.includes('dashboard') || cmd.includes('home') || cmd.includes('overview')) {
+                    QARVEXApp.switchTab('dashboard');
+                    speak("Navigating to Workshop Dashboard.");
+                    logTranscript('AI ENGINE', 'Action executed: Switch to Dashboard View.');
+                    matched = true;
+                } else if (cmd.includes('service') || cmd.includes('requests') || cmd.includes('repairs')) {
+                    QARVEXApp.switchTab('services');
+                    speak("Displaying all workshop service requests.");
+                    logTranscript('AI ENGINE', 'Action executed: Switch to Services View.');
+                    matched = true;
+                } else if (cmd.includes('customer') || cmd.includes('clients')) {
+                    QARVEXApp.switchTab('customers');
+                    speak("Opening Customer Directory.");
+                    logTranscript('AI ENGINE', 'Action executed: Switch to Customers View.');
+                    matched = true;
+                } else if (cmd.includes('vehicle') || cmd.includes('fleet') || cmd.includes('cars')) {
+                    QARVEXApp.switchTab('vehicles');
+                    speak("Opening Registered Vehicles Fleet.");
+                    logTranscript('AI ENGINE', 'Action executed: Switch to Vehicles View.');
+                    matched = true;
+                } else if (cmd.includes('payment') || cmd.includes('pending') || cmd.includes('billing') || cmd.includes('unpaid')) {
+                    QARVEXApp.switchTab('payments');
+                    speak("Opening Payments and Billing overview.");
+                    logTranscript('AI ENGINE', 'Action executed: Switch to Payments View.');
+                    matched = true;
+                } else if (cmd.includes('insight') || cmd.includes('analytics') || cmd.includes('chart') || cmd.includes('report')) {
+                    QARVEXApp.switchTab('analytics');
+                    speak("Displaying Smart Workshop Analytics.");
+                    logTranscript('AI ENGINE', 'Action executed: Switch to Analytics View.');
+                    matched = true;
+                }
+
+                // 2. Command: Register Customer (e.g., "Register customer Rahul Singh 9876543210")
+                if (!matched && (cmd.startsWith('register customer') || cmd.startsWith('add customer'))) {
+                    const cleanStr = cmd.replace('register customer', '').replace('add customer', '').trim();
+                    const phoneMatch = cleanStr.match(/\d{10}/);
+                    const phone = phoneMatch ? phoneMatch[0] : '9900' + Math.floor(10000 + Math.random() * 90000);
+                    const name = cleanStr.replace(phone, '').trim() || 'New Customer';
+
+                    // Prefill customer modal & show
+                    document.getElementById('custName').value = capitalizeWords(name);
+                    document.getElementById('custPhone').value = phone;
+                    document.getElementById('custAddress').value = ' Bengaluru';
+                    QARVEXApp.openModal('modalCustomer');
+
+                    speak(`Opening customer registration modal for ${name}. Please verify and click Save.`);
+                    logTranscript('AI ENGINE', `Parsed Intent: Add Customer (Name: ${name}, Phone: ${phone}). Modal Opened.`);
+                    matched = true;
+                }
+
+                // 3. Command: Register Vehicle (e.g., "Register vehicle KA 03 AB 1234 Tata Nexon")
+                if (!matched && (cmd.startsWith('register vehicle') || cmd.startsWith('add vehicle'))) {
+                    QARVEXApp.openModal('modalVehicle');
+                    speak("Opened vehicle registration form. Please select the owner and enter vehicle details.");
+                    logTranscript('AI ENGINE', 'Parsed Intent: Register Vehicle Form Opened.');
+                    matched = true;
+                }
+
+                // 4. Command: Create Service (e.g., "Create service request")
+                if (!matched && (cmd.startsWith('create service') || cmd.startsWith('new service'))) {
+                    QARVEXApp.openModal('modalService');
+                    speak("Opened new workshop service request form.");
+                    logTranscript('AI ENGINE', 'Parsed Intent: Open Service Request Form.');
+                    matched = true;
+                }
+
+                if (!matched) {
+                    const fallbackMsg = `Sorry, I did not recognize the intent for "${rawText}". Try saying "Show payments" or "Register customer Vikram 9820011223".`;
+                    speak(fallbackMsg);
+                    logTranscript('AI ENGINE', `Unmatched Intent. Recommendation provided.`);
+                }
+            }
+
+            function speak(text) {
+                const ttsEnabled = document.getElementById('ttsToggle')?.checked;
+                if (!ttsEnabled || !synth) return;
+                
+                synth.cancel(); // Cancel ongoing speech
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 1.0;
+                utterance.pitch = 1.0;
+                
+                // Pick English voice if available
+                const voices = synth.getVoices();
+                const engVoice = voices.find(v => v.lang.includes('en-IN') || v.lang.includes('en-GB') || v.lang.includes('en'));
+                if (engVoice) utterance.voice = engVoice;
+
+                synth.speak(utterance);
+            }
+
+            function logTranscript(source, text) {
+                const container = document.getElementById('voiceTranscriptLog');
+                if (!container) return;
+                const time = new Date().toLocaleTimeString();
+                
+                const item = document.createElement('div');
+                item.className = 'p-3 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1';
+                item.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="${source.includes('USER') ? 'text-cyber-cyan' : source.includes('AI') ? 'text-emerald-400' : 'text-slate-400'} font-bold">[${source}]:</span>
+                        <span class="text-[10px] text-slate-500">${time}</span>
+                    </div>
+                    <p class="text-slate-200">${text}</p>
+                `;
+                container.appendChild(item);
+                container.scrollTop = container.scrollHeight;
+            }
+
+            function clearLogs() {
+                const container = document.getElementById('voiceTranscriptLog');
+                if (container) container.innerHTML = '';
+            }
+
+            function capitalizeWords(str) {
+                return str.replace(/\b\w/g, l => l.toUpperCase());
+            }
+
+            return {
+                initVoice,
+                toggleListen,
+                handleTextSubmit,
+                processCommand,
+                speak,
+                clearLogs
+            };
+        })();
+
+        // Toast Notification System
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const bgColors = {
+                'success': 'bg-slate-900/90 border-emerald-500/50 text-emerald-400',
+                'error': 'bg-slate-900/90 border-rose-500/50 text-rose-400',
+                'info': 'bg-slate-900/90 border-cyber-cyan/50 text-cyber-cyan'
+            };
+
+            toast.className = `p-3.5 rounded-xl border backdrop-blur-md shadow-2xl text-xs font-semibold flex items-center gap-3 transition-all transform translate-y-2 opacity-0 pointer-events-auto max-w-sm ${bgColors[type] || bgColors['info']}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-triangle-exclamation' : 'fa-circle-info'} text-base"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Initialize App on DOM Load
+        window.addEventListener('DOMContentLoaded', () => {
+            QARVEXApp.init();
+        });
+    </script>
+</body>
+</html>
